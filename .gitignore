@@ -19,3 +19,8 @@ models/*
 predict_v5_backup.py
 predict_v7_backup.py
 README_local_notes.md
+
+# Figures for the README
+!docs/
+!docs/images/
+!docs/images/*.png

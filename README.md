@@ -11,23 +11,47 @@ An image classification pipeline that assigns one of seven cloud types to fishey
 - The organisers split the data by observation day, so the model has to generalise to days it has never seen.
 - Metric: macro-F1. All classes count equally, although the data is imbalanced (491 Sc/As images versus 60 Ac/Cc images).
 
+![Training examples per class](docs/images/class_examples.png)
+
+## Pipeline
+
+```mermaid
+flowchart LR
+    A[Raw RGBA images<br/>769x769] --> B[Preprocess<br/>mask to black, resize 448,<br/>cache as NumPy]
+    B --> C[Group near-duplicate frames<br/>457 groups, grouped 5-fold CV]
+    C --> D[Frozen ConvNeXt-S + DINOv2-S<br/>features + logistic regression]
+    C --> E[Fine-tuned ConvNeXt-Tiny<br/>384 px]
+    C --> F[Fine-tuned Swin-Tiny<br/>448 px]
+    E -.->|confident predictions| G[Pseudo-labels]
+    G -.-> E
+    D -->|0.30| H[Weighted ensemble<br/>8x rotation/flip TTA]
+    E -->|0.35| H
+    F -->|0.35| H
+    H --> I[Cloud type 0-6]
+```
+
 ## Approach
 
 1. **Preprocessing.** The transparent area outside the sky circle is filled with black, every image is resized to 448 x 448 once, and the whole dataset is cached as a single NumPy array so that training does not re-read the PNGs.
+
+   ![Preprocessing and test-time augmentation](docs/images/preprocessing.png)
+
 2. **Frozen pretrained features.** Eight pretrained backbones (ConvNeXt, DINOv2, Swin, ResNet, EfficientNet, ViT, VGG) turn each image into a feature vector, and six classifiers are compared on top (logistic regression, linear and RBF SVM, LightGBM, random forest, kNN). Logistic regression on ConvNeXt-Small + DINOv2 ViT-S features was best, at about 0.90.
-3. **Leakage-aware validation.** Frames from the same day look almost identical, so a random split overestimates the score. Near-duplicate frames were clustered into 457 groups, and all model selection used 5-fold `StratifiedGroupKFold` on those groups. The cross-validation estimates matched the leaderboard closely.
-4. **Fine-tuning.** ConvNeXt-Tiny (384 px) and Swin-Tiny (448 px) were fine-tuned end to end on a 4 GB laptop GPU with mixed precision, AdamW with a one-cycle schedule, class-weighted cross-entropy and label smoothing. Augmentation used full 0-360° rotation, flips, zoom and colour jitter, because a sky image has no "up".
-5. **Test-time augmentation.** Each prediction is averaged over 8 views (4 rotations x mirror).
+3. **Leakage-aware validation.** Frames from the same day look almost identical, so a random split overestimates the score. Near-duplicate frames were clustered into 457 groups (agglomerative clustering on image features), and all model selection used 5-fold `StratifiedGroupKFold` on those groups. The cross-validation estimates matched the leaderboard closely.
+
+   ![Near-duplicate groups used for grouped cross-validation](docs/images/grouped_cv.png)
+
+4. **Fine-tuning.** ConvNeXt-Tiny (384 px) and Swin-Tiny (448 px) were fine-tuned end to end on a 4 GB laptop GPU with mixed precision, AdamW with a one-cycle schedule, class-weighted cross-entropy and label smoothing. Augmentation used full 0-360° rotation, flips, zoom and colour jitter, because a sky image has no "up". Both models pass the frozen-feature baseline after about 8 epochs.
+
+   ![Training curves](docs/images/training_curves.png)
+
+5. **Test-time augmentation.** Each prediction is averaged over 8 views (4 rotations x mirror), shown in the preprocessing figure above.
 6. **Pseudo-labelling.** Unlabelled images predicted with at least 90% confidence were added to training for one extra model, which helps the model adapt to unseen days.
 7. **Ensemble.** 0.35 x fine-tuned ConvNeXt-Tiny + 0.35 x fine-tuned Swin-Tiny + 0.30 x logistic regression on frozen features. Blend weights were chosen on a held-out fold.
 
-```
-images ─► preprocess (mask, resize, cache) ─┬─► frozen backbones ─► logistic regression ──┐
-                                            ├─► fine-tuned ConvNeXt-Tiny  (8x TTA) ───────┼─► weighted blend ─► prediction
-                                            └─► fine-tuned Swin-Tiny      (8x TTA) ───────┘
-```
-
 ## Results
+
+![Model comparison](docs/images/model_comparison.png)
 
 Held-out macro-F1 on unseen groups of days:
 
@@ -39,7 +63,15 @@ Held-out macro-F1 on unseen groups of days:
 | ConvNeXt-Tiny + logistic regression | 0.955 |
 | ConvNeXt-Tiny + Swin-Tiny + logistic regression (final) | 0.962 |
 
-The full comparison of all backbones and classifiers is in [model_comparison.md](model_comparison.md). The CSV files in [dashboard/](dashboard/) contain the per-class F1 scores, the confusion matrix and the version history. The hardest pairs were Stratocumulus/Altostratus versus Stratus, and Cumulus versus Stratocumulus.
+The full comparison of all backbones and classifiers is in [model_comparison.md](model_comparison.md). The CSV files in [dashboard/](dashboard/) contain the per-class F1 scores, the confusion matrix and the version history. The remaining errors are between visually similar, partly overcast skies: Cumulus versus Stratocumulus/Altostratus, and Stratocumulus/Altostratus versus Stratus.
+
+![Confusion matrix and per-class F1](docs/images/confusion_matrix.png)
+
+Example predictions of the final ensemble on unlabelled images. The model is confident on clear cases and splits its probability between neighbouring classes on mixed skies:
+
+![Example predictions](docs/images/predictions.png)
+
+All figures are generated by `make_figures.py`.
 
 ## Tech stack
 
@@ -56,9 +88,10 @@ Python, PyTorch, timm, torchvision, scikit-learn, LightGBM, NumPy, pandas, Pillo
 | `finetune.py` | GPU fine-tuning (5 folds, one fold, or full data, optional pseudo-labels) |
 | `blend.py`, `blend3.py`, `make_*.py` | Blend weight search and ensemble candidates |
 | `predict.py` | Inference on new images with the saved ensemble |
+| `make_figures.py` | Figures in `docs/images/` |
 | `models/config.json` | Ensemble definition used by `predict.py` |
 
-The dataset, cached arrays and trained weights are not included in this repository. The dataset belongs to the hackathon organisers, and the weights are about 330 MB.
+The dataset, cached arrays and trained weights are not included in this repository. The dataset belongs to the hackathon organisers (the figures show a few downscaled samples for illustration only), and the weights are about 330 MB.
 
 ## How to run
 
