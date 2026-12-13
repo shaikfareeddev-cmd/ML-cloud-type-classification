@@ -1,0 +1,34 @@
+{
+  "cache_resize": 448,
+  "tta": "8x dihedral (rot 0/90/180/270 x hflip)",
+  "frozen": {
+    "backbones": {
+      "convnext_small.fb_in22k_ft_in1k_384": 384,
+      "vit_small_patch14_dinov2.lvd142m": 448
+    },
+    "classifier": "models/linear_convnext_s+dinov2_s.joblib",
+    "resize": "bicubic antialias"
+  },
+  "blend": {
+    "frozen_linear": 0.3
+  },
+  "finetuned_groups": [
+    {
+      "arch": "convnext_tiny.in12k_ft_in1k_384",
+      "img_size": 384,
+      "weight": 0.35,
+      "checkpoints": [
+        "models/convnext_tiny_384_e15_full_s0.pt",
+        "models/convnext_tiny_384_e15_pl_full_s1.pt"
+      ]
+    },
+    {
+      "arch": "swin_tiny_patch4_window7_224.ms_in22k_ft_in1k",
+      "img_size": 448,
+      "weight": 0.35,
+      "checkpoints": [
+        "models/swin_tiny_patch4_window7_224_448_e15_full_s0.pt"
+      ]
+    }
+  ]
+}

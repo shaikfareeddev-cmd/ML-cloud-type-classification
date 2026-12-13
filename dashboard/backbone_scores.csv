@@ -1,0 +1,41 @@
+model,type,mode,classifier,macro_f1,evaluation
+convnext_small.fb_in22k_ft_in1k_384,CNN,frozen,LogReg,0.9025,grouped 5-fold CV
+convnext_small.fb_in22k_ft_in1k_384,CNN,frozen,LightGBM (PCA128),0.8741,grouped 5-fold CV
+tf_efficientnetv2_s.in21k_ft_in1k,CNN,frozen,LogReg,0.8758,grouped 5-fold CV
+tf_efficientnetv2_s.in21k_ft_in1k,CNN,frozen,LightGBM (PCA128),0.8574,grouped 5-fold CV
+vit_small_patch14_dinov2.lvd142m,ViT,frozen,LogReg,0.8898,grouped 5-fold CV
+vit_small_patch14_dinov2.lvd142m,ViT,frozen,LightGBM (PCA128),0.8728,grouped 5-fold CV
+efficientnet_b0.ra_in1k,CNN,frozen,LogReg,0.8861,grouped 5-fold CV
+efficientnet_b0.ra_in1k,CNN,frozen,LightGBM (PCA128),0.8472,grouped 5-fold CV
+resnet50.a1_in1k,CNN,frozen,LogReg,0.8945,grouped 5-fold CV
+resnet50.a1_in1k,CNN,frozen,LightGBM (PCA128),0.8478,grouped 5-fold CV
+tv_vgg16,CNN,frozen,LogReg,0.8389,grouped 5-fold CV
+tv_vgg16,CNN,frozen,LightGBM (PCA128),0.8118,grouped 5-fold CV
+tv_swin_t,Swin,frozen,LogReg,0.8953,grouped 5-fold CV
+tv_swin_t,Swin,frozen,LightGBM (PCA128),0.841,grouped 5-fold CV
+convnext_small.fb_in22k_ft_in1k_384,CNN,frozen,Linear SVM,0.9023,grouped 5-fold CV
+convnext_small.fb_in22k_ft_in1k_384,CNN,frozen,RBF SVM,0.8946,grouped 5-fold CV
+convnext_small.fb_in22k_ft_in1k_384,CNN,frozen,Random Forest,0.838,grouped 5-fold CV
+convnext_small.fb_in22k_ft_in1k_384,CNN,frozen,"kNN (k=7, cosine)",0.8067,grouped 5-fold CV
+vit_small_patch14_dinov2.lvd142m,ViT,frozen,Linear SVM,0.8872,grouped 5-fold CV
+vit_small_patch14_dinov2.lvd142m,ViT,frozen,RBF SVM,0.8792,grouped 5-fold CV
+vit_small_patch14_dinov2.lvd142m,ViT,frozen,Random Forest,0.8558,grouped 5-fold CV
+vit_small_patch14_dinov2.lvd142m,ViT,frozen,"kNN (k=7, cosine)",0.8203,grouped 5-fold CV
+resnet50.a1_in1k,CNN,frozen,Linear SVM,0.8728,grouped 5-fold CV
+resnet50.a1_in1k,CNN,frozen,RBF SVM,0.8706,grouped 5-fold CV
+resnet50.a1_in1k,CNN,frozen,Random Forest,0.8467,grouped 5-fold CV
+resnet50.a1_in1k,CNN,frozen,"kNN (k=7, cosine)",0.8261,grouped 5-fold CV
+efficientnet_b0.ra_in1k,CNN,frozen,Linear SVM,0.8704,grouped 5-fold CV
+efficientnet_b0.ra_in1k,CNN,frozen,RBF SVM,0.8643,grouped 5-fold CV
+efficientnet_b0.ra_in1k,CNN,frozen,Random Forest,0.8465,grouped 5-fold CV
+efficientnet_b0.ra_in1k,CNN,frozen,"kNN (k=7, cosine)",0.8296,grouped 5-fold CV
+tv_swin_t,Swin,frozen,Linear SVM,0.8751,grouped 5-fold CV
+tv_swin_t,Swin,frozen,RBF SVM,0.882,grouped 5-fold CV
+tv_swin_t,Swin,frozen,Random Forest,0.8264,grouped 5-fold CV
+tv_swin_t,Swin,frozen,"kNN (k=7, cosine)",0.8067,grouped 5-fold CV
+tv_vit_b16,ViT,frozen,LogReg,0.8831,grouped 5-fold CV
+tv_vit_b16,ViT,frozen,LightGBM (PCA128),0.8552,grouped 5-fold CV
+convnext_tiny,CNN,fine-tuned,end-to-end,0.9352,grouped holdout fold 0
+swin_tiny,Swin,fine-tuned,end-to-end,0.9377,grouped holdout fold 0
+efficientnet_b0,CNN,fine-tuned,end-to-end,0.8143,grouped holdout fold 0
+resnet50,CNN,fine-tuned,end-to-end,0.7929,grouped holdout fold 0

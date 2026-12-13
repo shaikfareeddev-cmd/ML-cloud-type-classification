@@ -1,0 +1,37 @@
+features,classifier,macro_f1
+convnext_small.fb_in22k_ft_in1k_384,LogReg,0.9025
+convnext_small.fb_in22k_ft_in1k_384,LightGBM (PCA128),0.8741
+tf_efficientnetv2_s.in21k_ft_in1k,LogReg,0.8758
+tf_efficientnetv2_s.in21k_ft_in1k,LightGBM (PCA128),0.8574
+vit_small_patch14_dinov2.lvd142m,LogReg,0.8898
+vit_small_patch14_dinov2.lvd142m,LightGBM (PCA128),0.8728
+efficientnet_b0.ra_in1k,LogReg,0.8861
+efficientnet_b0.ra_in1k,LightGBM (PCA128),0.8472
+resnet50.a1_in1k,LogReg,0.8945
+resnet50.a1_in1k,LightGBM (PCA128),0.8478
+tv_vgg16,LogReg,0.8389
+tv_vgg16,LightGBM (PCA128),0.8118
+tv_swin_t,LogReg,0.8953
+tv_swin_t,LightGBM (PCA128),0.841
+convnext_small.fb_in22k_ft_in1k_384,Linear SVM,0.9023
+convnext_small.fb_in22k_ft_in1k_384,RBF SVM,0.8946
+convnext_small.fb_in22k_ft_in1k_384,Random Forest,0.838
+convnext_small.fb_in22k_ft_in1k_384,"kNN (k=7, cosine)",0.8067
+vit_small_patch14_dinov2.lvd142m,Linear SVM,0.8872
+vit_small_patch14_dinov2.lvd142m,RBF SVM,0.8792
+vit_small_patch14_dinov2.lvd142m,Random Forest,0.8558
+vit_small_patch14_dinov2.lvd142m,"kNN (k=7, cosine)",0.8203
+resnet50.a1_in1k,Linear SVM,0.8728
+resnet50.a1_in1k,RBF SVM,0.8706
+resnet50.a1_in1k,Random Forest,0.8467
+resnet50.a1_in1k,"kNN (k=7, cosine)",0.8261
+efficientnet_b0.ra_in1k,Linear SVM,0.8704
+efficientnet_b0.ra_in1k,RBF SVM,0.8643
+efficientnet_b0.ra_in1k,Random Forest,0.8465
+efficientnet_b0.ra_in1k,"kNN (k=7, cosine)",0.8296
+tv_swin_t,Linear SVM,0.8751
+tv_swin_t,RBF SVM,0.882
+tv_swin_t,Random Forest,0.8264
+tv_swin_t,"kNN (k=7, cosine)",0.8067
+tv_vit_b16,LogReg,0.8831
+tv_vit_b16,LightGBM (PCA128),0.8552

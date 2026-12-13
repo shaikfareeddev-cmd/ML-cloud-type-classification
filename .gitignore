@@ -1,0 +1,21 @@
+# Whitelist: only source code, configs and documentation are published.
+# Data, caches, model weights, logs and intermediate predictions stay local.
+*
+!.gitignore
+!README.md
+!LICENSE
+!requirements.txt
+!model_comparison.md
+!results_linear.txt
+!results_frozen.csv
+!*.py
+!models/
+models/*
+!models/config.json
+!dashboard/
+!dashboard/*.csv
+
+# Local backups and notes
+predict_v5_backup.py
+predict_v7_backup.py
+README_local_notes.md

@@ -1,0 +1,8 @@
+class_id,class_name,precision,recall,f1,support
+0,Clear sky,0.9259,1.0,0.9615,25
+1,Cumulonimbus / Nimbostratus,1.0,1.0,1.0,10
+2,Cumulus,0.875,0.875,0.875,24
+3,Stratocumulus / Altostratus,0.9703,0.9423,0.9561,104
+4,Stratus,0.9348,0.9773,0.9556,44
+5,Cirrostratus / Cirrus,1.0,0.9697,0.9846,33
+6,Altocumulus / Cirrocumulus,1.0,1.0,1.0,15

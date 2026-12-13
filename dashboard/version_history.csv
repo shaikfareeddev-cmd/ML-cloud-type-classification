@@ -1,0 +1,17 @@
+version,description,heldout_f1,leaderboard_f1
+v1,frozen ConvNeXt-S + LogReg,0.9025,
+v2,frozen ConvNeXt-S + DINOv2-S + LogReg,0.9031,94.6
+v3,0.7 fine-tuned ConvNeXt-T (fold0) + 0.3 LogReg,0.9554,96.4
+v4 / c01,"v3 recipe, ConvNeXt-T on full data",0.9554,96.4
+v5 / c05,v4 + pseudo-label ConvNeXt-T,0.9554,96.82
+v6 / c08,0.35 ConvNeXt-T + 0.35 Swin-T + 0.3 LogReg,0.9618,96.82
+v7 / c06,v6 with 3 ConvNeXt + 2 Swin models,0.96,96.82
+c02,Swin-T fine-tuned only,0.9377,95.74
+c03,ConvNeXt-T fine-tuned only,0.9352,95.74
+c04,0.5 ConvNeXt + 0.5 Swin,0.9523,96.82
+c07,0.2 ConvNeXt + 0.4 Swin + 0.4 LogReg,0.9608,96.82
+c09,0.3 ConvNeXt + 0.5 Swin + 0.2 LogReg,0.9593,96.82
+c10,0.4 ConvNeXt + 0.4 Swin + 0.2 LogReg,0.957,96.82
+c11,0.45 ConvNeXt + 0.4 Swin + 0.15 LogReg,0.9593,
+c12,0.1 ConvNeXt + 0.45 Swin + 0.45 LogReg,0.9579,
+c13,best remaining blend (see list.txt),,

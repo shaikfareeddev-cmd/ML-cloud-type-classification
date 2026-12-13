@@ -1,0 +1,8 @@
+class_id,class_name,train_count,train_share,predicted_count_val_test,predicted_share_val_test
+0,Clear sky,223,0.1615,56,0.1591
+1,Cumulonimbus / Nimbostratus,64,0.0463,18,0.0511
+2,Cumulus,118,0.0854,33,0.0938
+3,Stratocumulus / Altostratus,491,0.3555,124,0.3523
+4,Stratus,216,0.1564,50,0.142
+5,Cirrostratus / Cirrus,209,0.1513,57,0.1619
+6,Altocumulus / Cirrocumulus,60,0.0434,14,0.0398

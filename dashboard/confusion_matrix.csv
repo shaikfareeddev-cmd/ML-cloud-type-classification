@@ -1,0 +1,50 @@
+true_class,predicted_class,count
+Clear sky,Clear sky,25
+Clear sky,Cumulonimbus / Nimbostratus,0
+Clear sky,Cumulus,0
+Clear sky,Stratocumulus / Altostratus,0
+Clear sky,Stratus,0
+Clear sky,Cirrostratus / Cirrus,0
+Clear sky,Altocumulus / Cirrocumulus,0
+Cumulonimbus / Nimbostratus,Clear sky,0
+Cumulonimbus / Nimbostratus,Cumulonimbus / Nimbostratus,10
+Cumulonimbus / Nimbostratus,Cumulus,0
+Cumulonimbus / Nimbostratus,Stratocumulus / Altostratus,0
+Cumulonimbus / Nimbostratus,Stratus,0
+Cumulonimbus / Nimbostratus,Cirrostratus / Cirrus,0
+Cumulonimbus / Nimbostratus,Altocumulus / Cirrocumulus,0
+Cumulus,Clear sky,2
+Cumulus,Cumulonimbus / Nimbostratus,0
+Cumulus,Cumulus,21
+Cumulus,Stratocumulus / Altostratus,1
+Cumulus,Stratus,0
+Cumulus,Cirrostratus / Cirrus,0
+Cumulus,Altocumulus / Cirrocumulus,0
+Stratocumulus / Altostratus,Clear sky,0
+Stratocumulus / Altostratus,Cumulonimbus / Nimbostratus,0
+Stratocumulus / Altostratus,Cumulus,3
+Stratocumulus / Altostratus,Stratocumulus / Altostratus,98
+Stratocumulus / Altostratus,Stratus,3
+Stratocumulus / Altostratus,Cirrostratus / Cirrus,0
+Stratocumulus / Altostratus,Altocumulus / Cirrocumulus,0
+Stratus,Clear sky,0
+Stratus,Cumulonimbus / Nimbostratus,0
+Stratus,Cumulus,0
+Stratus,Stratocumulus / Altostratus,1
+Stratus,Stratus,43
+Stratus,Cirrostratus / Cirrus,0
+Stratus,Altocumulus / Cirrocumulus,0
+Cirrostratus / Cirrus,Clear sky,0
+Cirrostratus / Cirrus,Cumulonimbus / Nimbostratus,0
+Cirrostratus / Cirrus,Cumulus,0
+Cirrostratus / Cirrus,Stratocumulus / Altostratus,1
+Cirrostratus / Cirrus,Stratus,0
+Cirrostratus / Cirrus,Cirrostratus / Cirrus,32
+Cirrostratus / Cirrus,Altocumulus / Cirrocumulus,0
+Altocumulus / Cirrocumulus,Clear sky,0
+Altocumulus / Cirrocumulus,Cumulonimbus / Nimbostratus,0
+Altocumulus / Cirrocumulus,Cumulus,0
+Altocumulus / Cirrocumulus,Stratocumulus / Altostratus,0
+Altocumulus / Cirrocumulus,Stratus,0
+Altocumulus / Cirrocumulus,Cirrostratus / Cirrus,0
+Altocumulus / Cirrocumulus,Altocumulus / Cirrocumulus,15
